@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <div class="card p-5 text-center">
+    <h2 class="mb-3 text-primary">Welcome to Your Dashboard</h2>
+    <p class="lead">Test your internet speed, track history, and analyze performance.</p>
+    <div class="mt-4">
+        <a href="{{ url_for('run_speedtest') }}" class="btn btn-lg btn-success me-2">🚀 Run Speed Test</a>
+      <a href="{{ url_for('history') }}" class="btn btn-lg btn-outline-primary">📊 View History</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+  <div class="card p-4">
+    <h2 class="text-center text-primary mb-4">Speed Test History</h2>
+    {% if history %}
+      <table class="table table-striped text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Time</th>
+            <th>Download (Mbps)</th>
+            <th>Upload (Mbps)</th>
+            <th>Ping (ms)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in history %}
+          <tr>
+            <td>{{ record.time }}</td>
+            <td class="text-success">{{ record.download }}</td>
+            <td class="text-info">{{ record.upload }}</td>
+            <td class="text-warning">{{ record.ping }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-center">No history found. Run a test first!</p>
+    {% endif %}
+    <div class="text-center mt-3">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-primary">⬅ Back</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internet Speed Test</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, {{ username }}</h1>
+    <button onclick="checkSpeed()">Run Test</button>
+    <a href="{{ url_for('history') }}">View History</a> | 
+    <a href="{{ url_for('logout') }}">Logout</a>
+    <div class="results">
+      <p><strong>Download Speed:</strong> <span id="download">-</span> Mbps</p>
+      <p><strong>Upload Speed:</strong> <span id="upload">-</span> Mbps</p>
+      <p><strong>Ping:</strong> <span id="ping">-</span> ms</p>
+      <p><strong>Time:</strong> <span id="time">-</span></p>
+    </div>
+  </div>
+
+  <script>
+    function checkSpeed() {
+      document.getElementById("download").innerText = "Testing...";
+      document.getElementById("upload").innerText = "Testing...";
+      document.getElementById("ping").innerText = "Testing...";
+      document.getElementById("time").innerText = "-";
+
+      fetch("/speedtest")
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("download").innerText = data.download;
+          document.getElementById("upload").innerText = data.upload;
+          document.getElementById("ping").innerText = data.ping;
+          document.getElementById("time").innerText = data.time;
+        });
+    }
+  </script>
+</body>
+</html>
+s
